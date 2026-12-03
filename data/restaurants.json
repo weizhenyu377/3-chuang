@@ -1,0 +1,74 @@
+[
+  {
+    "city": "宜宾",
+    "id": "yr01",
+    "name": "宜宾燃面老店",
+    "type": "小吃",
+    "avgPrice": 20,
+    "district": "市区",
+    "emoji": "🍜"
+  },
+  {
+    "city": "宜宾",
+    "id": "yr02",
+    "name": "李庄白肉",
+    "type": "川菜",
+    "avgPrice": 60,
+    "district": "市区",
+    "emoji": "🥩"
+  },
+  {
+    "city": "宜宾",
+    "id": "yr03",
+    "name": "宜宾河鲜馆",
+    "type": "河鲜",
+    "avgPrice": 90,
+    "district": "市区",
+    "emoji": "🐟"
+  },
+  {
+    "city": "宜宾",
+    "id": "yr04",
+    "name": "五粮液主题餐厅",
+    "type": "主题",
+    "avgPrice": 130,
+    "district": "市区",
+    "emoji": "🍶"
+  },
+  {
+    "city": "宜宾",
+    "id": "yr05",
+    "name": "竹海全竹宴",
+    "type": "特色",
+    "avgPrice": 100,
+    "district": "近郊",
+    "emoji": "🎋"
+  },
+  {
+    "city": "宜宾",
+    "id": "yr06",
+    "name": "宜宾烧烤",
+    "type": "烧烤",
+    "avgPrice": 70,
+    "district": "市区",
+    "emoji": "🍢"
+  },
+  {
+    "city": "宜宾",
+    "id": "yr07",
+    "name": "南溪豆腐干",
+    "type": "小吃",
+    "avgPrice": 25,
+    "district": "市区",
+    "emoji": "🫘"
+  },
+  {
+    "city": "宜宾",
+    "id": "yr08",
+    "name": "酒都火锅",
+    "type": "火锅",
+    "avgPrice": 95,
+    "district": "市区",
+    "emoji": "🍲"
+  }
+]

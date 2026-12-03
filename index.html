@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>橙程 · 个性化行程规划</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-logo">🍊</span>
+        <div>
+          <div class="brand-name">橙程</div>
+          <div class="brand-sub">个性化行程规划</div>
+        </div>
+      </div>
+      <button id="btn-home" class="btn-ghost hidden">← 返回首页</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 视图一：需求设定 -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <h1>告诉我你的出行想法</h1>
+        <p>设定时长、预算和偏好，为你生成「景点 + 食宿 + 交通」的专属行程</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="field">
+          <label>目的地</label>
+          <div class="dest-pill">📍 宜宾</div>
+        </div>
+
+        <div class="field">
+          <label>出行时长</label>
+          <div class="seg" id="day-select">
+            <button class="day-btn" data-days="1">1 天</button>
+            <button class="day-btn" data-days="2">2 天</button>
+            <button class="day-btn active" data-days="3">3 天</button>
+            <button class="day-btn" data-days="4">4 天</button>
+            <button class="day-btn" data-days="5">5 天</button>
+            <button class="day-btn" data-days="6">6 天</button>
+            <button class="day-btn" data-days="7">7 天</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>预算档位</label>
+          <div class="seg">
+            <button class="budget-btn" data-budget="经济">经济</button>
+            <button class="budget-btn active" data-budget="舒适">舒适</button>
+            <button class="budget-btn" data-budget="豪华">豪华</button>
+          </div>
+          <div class="field-hint" id="budget-hint">舒适档 · 每日人均约 ¥600</div>
+        </div>
+
+        <div class="field">
+          <label>出行偏好 <span class="pref-label" id="pref-label">均衡体验</span></label>
+          <div class="pref-row">
+            <span class="pref-end">⛰️ 风光打卡</span>
+            <input type="range" id="pref-slider" min="0" max="100" value="50" />
+            <span class="pref-end">🎢 玩乐体验</span>
+          </div>
+        </div>
+
+        <button id="btn-generate" class="btn-primary">生成专属行程 →</button>
+      </div>
+    </section>
+
+    <!-- 视图二：行程结果 -->
+    <section id="view-itinerary" class="view hidden">
+      <div class="itinerary-head">
+        <div>
+          <h2>你的专属行程</h2>
+          <p class="itinerary-summary"></p>
+        </div>
+        <div class="budget-total"></div>
+      </div>
+      <div id="itinerary-days" class="days"></div>
+    </section>
+
+    <!-- 视图三：景点详情 -->
+    <section id="view-detail" class="view hidden">
+      <button id="btn-back-itinerary" class="btn-back">← 返回行程</button>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

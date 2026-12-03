@@ -1,0 +1,228 @@
+[
+  {
+    "city": "宜宾",
+    "id": "y01",
+    "name": "蜀南竹海",
+    "category": "风光",
+    "emoji": "🎋",
+    "description": "七万余亩翠竹连天，竹海碧波、溪流飞瀑，是天然氧吧与避暑胜地。",
+    "ticketPrice": 100,
+    "duration": "约 6 小时",
+    "district": "近郊",
+    "tags": [
+      "竹海",
+      "自然",
+      "氧吧"
+    ],
+    "liveStreamIds": [
+      "ys01"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y02",
+    "name": "兴文石海",
+    "category": "风光",
+    "emoji": "🪨",
+    "description": "喀斯特地貌奇观，石林、溶洞、天坑荟萃，感受大自然的鬼斧神工。",
+    "ticketPrice": 90,
+    "duration": "约 6 小时",
+    "district": "近郊",
+    "tags": [
+      "喀斯特",
+      "地质",
+      "溶洞"
+    ],
+    "liveStreamIds": [
+      "ys02"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y03",
+    "name": "李庄古镇",
+    "category": "风光",
+    "emoji": "🏘️",
+    "description": "长江边的千年古镇，抗战文化、白肉美食、青石板巷，古朴又鲜活。",
+    "ticketPrice": 0,
+    "duration": "约 3 小时",
+    "district": "市区",
+    "tags": [
+      "古镇",
+      "抗战文化",
+      "美食"
+    ],
+    "liveStreamIds": [
+      "ys03"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y04",
+    "name": "五粮液酒文化博物馆",
+    "category": "玩乐",
+    "emoji": "🍶",
+    "description": "走进中国酒都，看五粮液酿造工艺，闻香品鉴，感受千年酒文化。",
+    "ticketPrice": 60,
+    "duration": "约 2 小时",
+    "district": "市区",
+    "tags": [
+      "酒文化",
+      "工业旅游",
+      "品鉴"
+    ],
+    "liveStreamIds": [
+      "ys04"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y05",
+    "name": "三江口",
+    "category": "风光",
+    "emoji": "🌉",
+    "description": "金沙江与岷江在此交汇成长江，登高看三江并流与璀璨夜景。",
+    "ticketPrice": 0,
+    "duration": "约 2 小时",
+    "district": "市区",
+    "tags": [
+      "江景",
+      "夜景",
+      "地标"
+    ],
+    "liveStreamIds": [
+      "ys05"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y06",
+    "name": "翠屏山公园",
+    "category": "风光",
+    "emoji": "🌲",
+    "description": "城市里的天然氧吧，登翠屏山俯瞰宜宾全城，绿意盎然。",
+    "ticketPrice": 0,
+    "duration": "约 2 小时",
+    "district": "市区",
+    "tags": [
+      "山林",
+      "城市观景",
+      "休闲"
+    ],
+    "liveStreamIds": [
+      "ys06"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y07",
+    "name": "僰道古道",
+    "category": "风光",
+    "emoji": "🛤️",
+    "description": "千年古道遗址，沿江而行，感受南方丝绸之路的历史印记。",
+    "ticketPrice": 0,
+    "duration": "约 3 小时",
+    "district": "市区",
+    "tags": [
+      "古道",
+      "历史",
+      "徒步"
+    ],
+    "liveStreamIds": [
+      "ys07"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y08",
+    "name": "南溪古城",
+    "category": "风光",
+    "emoji": "🏮",
+    "description": "长江边的古朴小城，青砖灰瓦、悠闲市井，适合慢悠悠闲逛。",
+    "ticketPrice": 0,
+    "duration": "约 2 小时",
+    "district": "市区",
+    "tags": [
+      "古城",
+      "慢生活"
+    ],
+    "liveStreamIds": [
+      "ys11"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y09",
+    "name": "宜宾欢乐水世界",
+    "category": "玩乐",
+    "emoji": "🌊",
+    "description": "夏日玩水乐园，造浪池、滑道、亲子水寨，清凉刺激两不误。",
+    "ticketPrice": 80,
+    "duration": "约 4 小时",
+    "district": "市区",
+    "tags": [
+      "水上乐园",
+      "亲子",
+      "夏日"
+    ],
+    "liveStreamIds": [
+      "ys08"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y10",
+    "name": "竹海温泉",
+    "category": "玩乐",
+    "emoji": "♨️",
+    "description": "竹林环绕的天然温泉，泡汤看景，洗去旅途疲惫。",
+    "ticketPrice": 150,
+    "duration": "约 4 小时",
+    "district": "近郊",
+    "tags": [
+      "温泉",
+      "度假",
+      "休闲"
+    ],
+    "liveStreamIds": [
+      "ys09"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y11",
+    "name": "酒都温泉",
+    "category": "玩乐",
+    "emoji": "♨️",
+    "description": "市区的温泉度假，边泡汤边品酒文化，放松身心。",
+    "ticketPrice": 100,
+    "duration": "约 3 小时",
+    "district": "市区",
+    "tags": [
+      "温泉",
+      "休闲"
+    ],
+    "liveStreamIds": [
+      "ys10"
+    ]
+  },
+  {
+    "city": "宜宾",
+    "id": "y12",
+    "name": "宜宾市博物馆",
+    "category": "风光",
+    "emoji": "🏺",
+    "description": "了解宜宾历史与酒都文化，看三江文明的璀璨过往。",
+    "ticketPrice": 0,
+    "duration": "约 2 小时",
+    "district": "市区",
+    "tags": [
+      "历史",
+      "文化",
+      "博物馆"
+    ],
+    "liveStreamIds": [
+      "ys12"
+    ]
+  }
+]

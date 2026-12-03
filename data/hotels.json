@@ -1,0 +1,56 @@
+[
+  {
+    "city": "宜宾",
+    "id": "yh01",
+    "name": "汉庭酒店 · 宜宾大观楼店",
+    "level": "经济",
+    "pricePerNight": 148,
+    "district": "市区",
+    "emoji": "🏨"
+  },
+  {
+    "city": "宜宾",
+    "id": "yh02",
+    "name": "全季酒店 · 宜宾店",
+    "level": "舒适",
+    "pricePerNight": 328,
+    "district": "市区",
+    "emoji": "🏨"
+  },
+  {
+    "city": "宜宾",
+    "id": "yh03",
+    "name": "宜宾鲁能希尔顿酒店",
+    "level": "豪华",
+    "pricePerNight": 688,
+    "district": "市区",
+    "emoji": "🏨"
+  },
+  {
+    "city": "宜宾",
+    "id": "yh04",
+    "name": "蜀南竹海民宿",
+    "level": "经济",
+    "pricePerNight": 138,
+    "district": "近郊",
+    "emoji": "🏨"
+  },
+  {
+    "city": "宜宾",
+    "id": "yh05",
+    "name": "蜀南竹海度假酒店",
+    "level": "舒适",
+    "pricePerNight": 428,
+    "district": "近郊",
+    "emoji": "🏨"
+  },
+  {
+    "city": "宜宾",
+    "id": "yh06",
+    "name": "维也纳国际酒店 · 宜宾店",
+    "level": "舒适",
+    "pricePerNight": 308,
+    "district": "市区",
+    "emoji": "🏨"
+  }
+]
