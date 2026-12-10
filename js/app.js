@@ -1,6 +1,7 @@
 (function () {
   function loadData(name) {
     if (window.api) return window.api.loadData(name);
+    if (window.EMBEDDED_DATA) return Promise.resolve(window.EMBEDDED_DATA[name]);
     return fetch('data/' + name + '.json').then(r => r.json());
   }
   function openExternal(url) {
@@ -8,11 +9,16 @@
     window.open(url, '_blank');
   }
   let DATA = { attractions: [], hotels: [], restaurants: [], liveStreams: [], heritage: [] };
-  const state = { city: '宜宾', days: 3, budget: '舒适', preference: 50 };
+  const state = { city: '宜宾', days: 3, budget: '舒适', preference: 50, theme: '人文古迹', lastItinerary: null, lastReq: null, route: null, plan: null };
   const BUDGET_HINT = {
     '经济': '经济档 · 每日人均约 ¥300',
     '舒适': '舒适档 · 每日人均约 ¥600',
     '豪华': '豪华档 · 每日人均约 ¥1500'
+  };
+  const THEME_HINT = {
+    '亲子': '亲子 · 优先安排乐园、温泉与公园等适合家庭的景点',
+    '美食': '美食 · 优先安排古镇美食、酒都品鉴与特色餐饮',
+    '人文古迹': '人文古迹 · 优先安排古镇、博物馆与非遗体验'
   };
 
   function el(html) {
@@ -34,7 +40,9 @@
   function show(viewId) {
     document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
     document.getElementById(viewId).classList.remove('hidden');
-    document.getElementById('btn-home').classList.toggle('hidden', viewId === 'view-home');
+    const isFull = viewId === 'view-cover' || viewId === 'view-plan' || viewId === 'view-guide';
+    document.getElementById('btn-home').classList.toggle('hidden', viewId === 'view-home' || isFull);
+    document.querySelector('.topbar').classList.toggle('hidden', isFull);
     window.scrollTo(0, 0);
   }
 
@@ -63,6 +71,13 @@
         document.getElementById('budget-hint').textContent = BUDGET_HINT[state.budget];
       });
     });
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.dataset.theme;
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('theme-hint').textContent = THEME_HINT[state.theme];
+      });
+    });
     const slider = document.getElementById('pref-slider');
     const prefLabel = document.getElementById('pref-label');
     const updatePref = () => {
@@ -73,7 +88,8 @@
     updatePref();
 
     document.getElementById('btn-generate').addEventListener('click', () => {
-      const it = Generator.generate({ days: state.days, budget: state.budget, preference: state.preference }, cityData(state.city));
+      state.lastReq = { days: state.days, budget: state.budget, preference: state.preference, theme: state.theme };
+      const it = Generator.generate(state.lastReq, cityData(state.city));
       renderItinerary(it);
       show('view-itinerary');
     });
@@ -81,8 +97,9 @@
 
   // ---------- 行程结果 ----------
   function renderItinerary(it) {
+    state.lastItinerary = it;
     document.querySelector('.itinerary-summary').textContent =
-      `${state.city} · ${it.days.length} 天 · ${it.req.budgetLevel}档 · ${prefText(it.req.preference)}`;
+      `${state.city} · ${it.days.length} 天 · ${it.req.budgetLevel}档 · ${it.req.theme}主题 · ${prefText(it.req.preference)}`;
     document.querySelector('.budget-total').innerHTML =
       `人均估算 <strong>¥${it.totalBudget}</strong>`;
     const wrap = document.getElementById('itinerary-days');
@@ -209,8 +226,268 @@
     show('view-detail');
   }
 
+  // ---------- 旅途进度 ----------
+  function buildRouteStops(it) {
+    const stops = [];
+    it.days.forEach(day => {
+      const push = (spot, kind) => {
+        if (!spot) return;
+        stops.push({ key: day.dayIndex + '-' + spot.id + '-' + kind, day: day.dayIndex, id: spot.id, name: spot.name, emoji: spot.emoji, kind });
+      };
+      push(day.morning, '风景');
+      push(day.lunch, '美食');
+      push(day.afternoon, '风景');
+      push(day.dinner, '美食');
+    });
+    return stops;
+  }
+
+  function showRoute() {
+    const it = state.lastItinerary;
+    if (!it) return;
+    state.route = { stops: buildRouteStops(it), visited: new Set() };
+    renderRoute();
+    show('view-route');
+  }
+
+  function renderRoute() {
+    const { stops, visited } = state.route;
+    const visitedList = stops.filter(s => visited.has(s.key));
+    const pct = stops.length ? Math.round(visited.size / stops.length * 100) : 0;
+
+    const photosEl = document.getElementById('route-photos');
+    if (visitedList.length) {
+      photosEl.innerHTML = visitedList.map(s => `
+        <div class="route-photo ${s.kind === '美食' ? 'is-food' : ''}">
+          <div class="route-photo-img">
+            <span class="route-photo-emoji">${s.emoji}</span>
+            <img class="route-photo-pic" src="assets/photos/${s.id}.jpg" alt="${s.name}">
+          </div>
+          <div class="route-photo-name">${s.name}</div>
+          <div class="route-photo-kind">${s.kind === '美食' ? '🍜 美食照' : '🏞️ 风景照'}</div>
+        </div>`).join('');
+      photosEl.querySelectorAll('.route-photo-pic').forEach(img => img.addEventListener('error', () => img.remove()));
+    } else {
+      photosEl.innerHTML = '<div class="route-empty">还没有已游玩的行程点，点击下方「标记已游玩」后，这里会展示对应的风景照 / 美食照</div>';
+    }
+
+    document.getElementById('route-progress-fill').style.width = pct + '%';
+    document.getElementById('route-progress-label').textContent = `旅途进度 ${visited.size} / ${stops.length}`;
+
+    const stopsEl = document.getElementById('route-stops');
+    let html = '';
+    let curDay = 0;
+    stops.forEach(s => {
+      if (s.day !== curDay) {
+        curDay = s.day;
+        html += `<div class="route-day-title">Day ${s.day}</div>`;
+      }
+      const done = visited.has(s.key);
+      html += `
+        <div class="route-stop ${done ? 'done' : ''}">
+          <span class="route-stop-emoji">${s.emoji}</span>
+          <span class="route-stop-name">${s.name}</span>
+          <span class="tag ${s.kind === '美食' ? 'tag-fun' : 'tag-view'}">${s.kind}</span>
+          <button class="route-stop-btn" data-key="${s.key}">${done ? '✓ 已游玩' : '标记已游玩'}</button>
+        </div>`;
+    });
+    stopsEl.innerHTML = html;
+  }
+
+  // ---------- 行程弹性调节 ----------
+  function legInfo(a, b) {
+    return a.district !== b.district
+      ? { mode: '打车 / 包车', cost: 80, min: 60 }
+      : { mode: '公交 / 打车', cost: 15, min: 20 };
+  }
+
+  function hoursOf(s) {
+    const m = /(\d+(?:\.\d+)?)/.exec(s || '');
+    return m ? parseFloat(m[1]) : 2;
+  }
+
+  function mapSvg(attractions) {
+    const n = attractions.length || 1;
+    const W = 820, H = 300, m = 90;
+    const pts = attractions.map((a, i) => ({
+      x: m + (n === 1 ? 0 : (i / (n - 1)) * (W - 2 * m)),
+      y: a.district === '近郊' ? 85 : 215,
+      a
+    }));
+    const line = pts.map(p => p.x + ',' + p.y).join(' ');
+    const nodes = pts.map(p => `
+      <g transform="translate(${p.x},${p.y})">
+        <circle r="24" fill="${p.a.category === '玩乐' ? '#FFE9D6' : '#E4F5EC'}" stroke="${p.a.category === '玩乐' ? '#E8650B' : '#2E9E6B'}" stroke-width="2"/>
+        <text y="6" text-anchor="middle" font-size="20">${p.a.emoji}</text>
+        <text y="40" text-anchor="middle" font-size="11" fill="#6B5A4C">${p.a.name}</text>
+      </g>`).join('');
+    return `<svg class="plan-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <line x1="0" y1="85" x2="${W}" y2="85" stroke="#F0D9BE" stroke-dasharray="4 4"/>
+      <line x1="0" y1="215" x2="${W}" y2="215" stroke="#F0D9BE" stroke-dasharray="4 4"/>
+      <text x="10" y="52" font-size="12" fill="#B08968">近郊</text>
+      <text x="10" y="296" font-size="12" fill="#B08968">市区</text>
+      <polyline points="${line}" fill="none" stroke="#FF7A1A" stroke-width="3" stroke-linejoin="round"/>
+      ${nodes}
+    </svg>`;
+  }
+
+  function planCard(spot) {
+    const idx = state.plan.attractions.indexOf(spot);
+    return `
+      <div class="plan-card" draggable="true" data-index="${idx}">
+        <span class="plan-card-emoji">${spot.emoji}</span>
+        <div class="plan-card-body">
+          <div class="plan-card-name">${spot.name}</div>
+          <div class="plan-card-meta">${spot.district} · ${spot.duration}</div>
+        </div>
+        <span class="tag ${spot.category === '玩乐' ? 'tag-fun' : 'tag-view'}">${spot.category}</span>
+        <span class="plan-card-drag">⠿</span>
+      </div>`;
+  }
+
+  function planMeal(item, label) {
+    if (!item) return '';
+    return `
+      <div class="plan-meal">
+        <span class="plan-meal-dot">${item.emoji}</span>
+        <span class="plan-meal-label">${label}</span>
+        <span class="plan-meal-name">${item.name}</span>
+      </div>`;
+  }
+
+  function showPlan() {
+    const it = state.lastItinerary;
+    if (!it) return;
+    const attractions = [];
+    it.days.forEach(d => { attractions.push(d.morning, d.afternoon); });
+    state.plan = { attractions };
+    renderPlan();
+    show('view-plan');
+  }
+
+  function renderPlan() {
+    const attractions = state.plan.attractions;
+    const it = state.lastItinerary;
+
+    document.getElementById('plan-map').innerHTML = mapSvg(attractions);
+
+    let transitCost = 0, transitMin = 0, visitHours = 0;
+    attractions.forEach(a => { visitHours += hoursOf(a.duration); });
+    for (let i = 1; i < attractions.length; i++) {
+      const leg = legInfo(attractions[i - 1], attractions[i]);
+      transitCost += leg.cost; transitMin += leg.min;
+    }
+    const totalHours = visitHours + transitMin / 60;
+    document.getElementById('plan-summary').innerHTML =
+      `<div class="plan-stat">🚗 全程交通约 <strong>¥${transitCost}</strong></div>` +
+      `<div class="plan-stat">⏱️ 预计总时长约 <strong>${totalHours.toFixed(1)} 小时</strong></div>` +
+      `<div class="plan-stat">📍 景点 <strong>${attractions.length}</strong> 个</div>`;
+
+    let html = '';
+    it.days.forEach(day => {
+      html += `<div class="plan-day">`;
+      html += `<div class="plan-day-head"><span>Day ${day.dayIndex}</span><span class="day-transport">🚗 ${day.transport.mode} · ¥${day.transport.cost}</span></div>`;
+      html += planCard(day.morning);
+      html += planMeal(day.lunch, '午餐');
+      if (day.afternoon !== day.morning) {
+        html += planCard(day.afternoon);
+        html += planMeal(day.dinner, '晚餐');
+      }
+      html += planMeal(day.hotel, '住宿');
+      html += `</div>`;
+    });
+    document.getElementById('plan-timeline').innerHTML = html;
+  }
+
+  let planDragIndex = null;
+  function bindPlanDrag() {
+    const tl = document.getElementById('plan-timeline');
+    tl.addEventListener('dragstart', e => {
+      const card = e.target.closest('.plan-card');
+      if (!card) return;
+      planDragIndex = parseInt(card.dataset.index, 10);
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    tl.addEventListener('dragend', e => {
+      const card = e.target.closest('.plan-card');
+      if (card) card.classList.remove('dragging');
+      planDragIndex = null;
+    });
+    tl.addEventListener('dragover', e => {
+      if (planDragIndex === null) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    });
+    tl.addEventListener('drop', e => {
+      e.preventDefault();
+      const card = e.target.closest('.plan-card');
+      if (!card || planDragIndex === null) return;
+      const targetIndex = parseInt(card.dataset.index, 10);
+      if (planDragIndex === targetIndex) return;
+      const arr = state.plan.attractions;
+      const [item] = arr.splice(planDragIndex, 1);
+      const insertAt = planDragIndex < targetIndex ? targetIndex - 1 : targetIndex;
+      arr.splice(insertAt, 0, item);
+      planDragIndex = null;
+      const it = Generator.reorder(arr, state.lastReq, cityData(state.city));
+      state.lastItinerary = it;
+      state.plan.attractions = arr;
+      renderPlan();
+    });
+  }
+
+  // ---------- 纸质导游单 ----------
+  function buildGuide(it) {
+    const rows = it.days.map(d => `
+      <tr>
+        <td class="g-day">Day ${d.dayIndex}</td>
+        <td>${d.morning.name}</td>
+        <td>${d.lunch.name}</td>
+        <td>${d.afternoon !== d.morning ? d.afternoon.name : '—'}</td>
+        <td>${d.dinner.name}</td>
+        <td>${d.hotel.name}</td>
+      </tr>`).join('');
+    const heritages = [...new Set(it.days.flatMap(d => (d.heritage || []).map(h => h.name)))].join('、');
+    return `
+      <div class="guide-title">橙程 · 宜宾 ${it.days.length} 日游 导游单</div>
+      <div class="guide-meta">主题：${it.req.theme}　｜　人均预算：约 ¥${it.totalBudget}　｜　天数：${it.days.length} 天</div>
+      <table class="guide-table">
+        <thead><tr><th>天</th><th>上午</th><th>午餐</th><th>下午</th><th>晚餐</th><th>住宿</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="guide-foot">交通：${[...new Set(it.days.map(d => d.transport.mode))].join(' / ')}　·　非遗体验：${heritages || '无'}　·　祝旅途愉快！</div>`;
+  }
+
+  function showGuide() {
+    const it = state.lastItinerary;
+    if (!it) return;
+    document.getElementById('guide-sheet').innerHTML = buildGuide(it);
+    show('view-guide');
+  }
+
   // ---------- 事件 ----------
   function bindEvents() {
+    document.getElementById('btn-enter').addEventListener('click', () => show('view-home'));
+    document.getElementById('btn-route').addEventListener('click', showPlan);
+    document.getElementById('btn-back-route').addEventListener('click', () => show('view-plan'));
+    document.getElementById('btn-back-plan').addEventListener('click', () => {
+      renderItinerary(state.lastItinerary);
+      show('view-itinerary');
+    });
+    document.getElementById('btn-to-route').addEventListener('click', showRoute);
+    document.getElementById('btn-export-guide').addEventListener('click', showGuide);
+    document.getElementById('btn-print-guide').addEventListener('click', () => window.print());
+    document.getElementById('btn-back-guide').addEventListener('click', () => show('view-plan'));
+    bindPlanDrag();
+    document.getElementById('route-stops').addEventListener('click', e => {
+      const btn = e.target.closest('.route-stop-btn');
+      if (!btn) return;
+      const visited = state.route.visited;
+      const key = btn.dataset.key;
+      if (visited.has(key)) visited.delete(key); else visited.add(key);
+      renderRoute();
+    });
     document.getElementById('itinerary-days').addEventListener('click', e => {
       const spot = e.target.closest('.spot');
       if (spot) { showDetail(spot.dataset.id); return; }
@@ -232,7 +509,7 @@
     DATA = { attractions, hotels, restaurants, liveStreams, heritage };
     bindHome();
     bindEvents();
-    show('view-home');
+    show('view-cover');
   }
 
   init();

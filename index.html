@@ -21,6 +21,17 @@
   </header>
 
   <main>
+    <!-- 视图：启动封面 -->
+    <section id="view-cover" class="view">
+      <div class="cover">
+        <div class="cover-logo">🍊</div>
+        <h1 class="cover-title">橙程</h1>
+        <p class="cover-sub">个性化行程规划</p>
+        <p class="cover-desc">智能生成「景点 · 食宿 · 交通 · 非遗文化」专属行程</p>
+        <button id="btn-enter" class="btn-primary cover-btn">开始规划 →</button>
+      </div>
+    </section>
+
     <!-- 视图一：需求设定 -->
     <section id="view-home" class="view">
       <div class="hero">
@@ -58,6 +69,16 @@
         </div>
 
         <div class="field">
+          <label>行程主题</label>
+          <div class="seg" id="theme-select">
+            <button class="theme-btn" data-theme="亲子">👨‍👩‍👧 亲子</button>
+            <button class="theme-btn" data-theme="美食">🍜 美食</button>
+            <button class="theme-btn active" data-theme="人文古迹">🏛️ 人文古迹</button>
+          </div>
+          <div class="field-hint" id="theme-hint">人文古迹 · 优先安排古镇、博物馆与非遗体验</div>
+        </div>
+
+        <div class="field">
           <label>出行偏好 <span class="pref-label" id="pref-label">均衡体验</span></label>
           <div class="pref-row">
             <span class="pref-end">⛰️ 风光打卡</span>
@@ -79,10 +100,51 @@
         </div>
         <div class="budget-total"></div>
       </div>
+      <button id="btn-route" class="btn-route">🗺️ 生成路线（可拖动调整）</button>
       <div id="itinerary-days" class="days"></div>
     </section>
 
-    <!-- 视图三：景点详情 -->
+    <!-- 视图三：行程弹性调节 -->
+    <section id="view-plan" class="view hidden">
+      <button id="btn-back-plan" class="btn-back">← 返回行程</button>
+      <div class="route-head">
+        <h2>🗺️ 行程弹性调节</h2>
+        <p class="route-sub">直接拖动景点卡片调换顺序，软件会自动重算交通、时间与用餐节点，并同步更新地图连线</p>
+      </div>
+      <div class="plan-actions">
+        <button id="btn-export-guide" class="btn-route">🖨️ 导出纸质导游单（一页）</button>
+        <button id="btn-to-route" class="btn-route">✅ 旅途进度打卡</button>
+      </div>
+      <div id="plan-map" class="plan-map"></div>
+      <div id="plan-summary" class="plan-summary"></div>
+      <div id="plan-timeline" class="plan-timeline"></div>
+    </section>
+
+    <!-- 视图四：旅途进度 -->
+    <section id="view-route" class="view hidden">
+      <button id="btn-back-route" class="btn-back">← 返回行程</button>
+      <div class="route-head">
+        <h2>🗺️ 旅途进度</h2>
+        <p class="route-sub">游玩过程中标记「已游玩」，进度会实时更新，并展示对应的风景照 / 美食照</p>
+      </div>
+      <div id="route-photos" class="route-photos"></div>
+      <div class="progress-block">
+        <div class="progress-track"><div id="route-progress-fill" class="progress-fill"></div></div>
+        <div id="route-progress-label" class="progress-label">旅途进度 0 / 0</div>
+      </div>
+      <div id="route-stops" class="route-stops"></div>
+    </section>
+
+    <!-- 视图五：纸质导游单 -->
+    <section id="view-guide" class="view hidden">
+      <div class="guide-toolbar no-print">
+        <button id="btn-back-guide" class="btn-back">← 返回</button>
+        <button id="btn-print-guide" class="btn-primary guide-print-btn">🖨️ 一键导出 / 打印</button>
+      </div>
+      <div id="guide-sheet" class="guide-sheet"></div>
+    </section>
+
+    <!-- 视图六：景点详情 -->
     <section id="view-detail" class="view hidden">
       <button id="btn-back-itinerary" class="btn-back">← 返回行程</button>
       <div id="detail-content"></div>

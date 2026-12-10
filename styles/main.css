@@ -74,6 +74,43 @@ main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
 }
 .hero p { color: var(--text-sub); margin-top: 8px; font-size: 15px; }
 
+/* 启动封面 */
+.cover {
+  min-height: calc(100vh + 96px);
+  margin: -32px -24px -64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--grad);
+  color: #fff;
+  padding: 24px;
+}
+.cover-logo {
+  font-size: 92px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.18));
+}
+.cover-title {
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #fff;
+  margin: 14px 0 2px;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+.cover-sub { font-size: 21px; letter-spacing: 4px; opacity: 0.95; font-weight: 600; }
+.cover-desc { font-size: 15px; opacity: 0.92; margin: 20px 0 32px; }
+.cover-btn {
+  width: auto;
+  padding: 14px 48px;
+  background: #fff;
+  color: var(--primary-dark);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+}
+.cover-btn:hover { background: #FFF3E8; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24); }
+
 /* 卡片 */
 .card {
   background: var(--card);
@@ -412,3 +449,206 @@ main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
 .related-item { font-size: 13px; color: #6B5A4C; padding: 5px 0; border-bottom: 1px dashed var(--border); }
 .related-item:last-child { border-bottom: none; }
 .related-item span { margin-right: 6px; }
+
+/* 生成路线按钮 */
+.btn-route {
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 14px;
+  border: 2px dashed var(--primary);
+  border-radius: 12px;
+  background: #FFF7EE;
+  color: var(--primary-dark);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-route:hover { background: var(--primary-soft); }
+
+/* 旅途进度 */
+.route-head { margin-bottom: 16px; }
+.route-head h2 { font-size: 24px; font-weight: 800; }
+.route-sub { font-size: 13px; color: var(--text-sub); margin-top: 4px; }
+
+.route-photos {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  margin-bottom: 8px;
+}
+.route-empty {
+  width: 100%;
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-sub);
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary-light);
+  border-radius: var(--radius-sm);
+}
+.route-photo {
+  flex: 0 0 110px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.route-photo.is-food { border-color: #FFE0C2; }
+.route-photo-img {
+  position: relative;
+  overflow: hidden;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #E7F6EF, #CDEEDD);
+}
+.route-photo-emoji { position: absolute; }
+.route-photo-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.route-photo.is-food .route-photo-img { background: linear-gradient(135deg, #FFF0DE, #FFDFBE); }
+.route-photo-name {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.route-photo-kind { font-size: 11px; color: var(--primary-dark); margin-top: 2px; }
+
+.progress-block { margin-bottom: 20px; }
+.progress-track {
+  height: 16px;
+  border-radius: 999px;
+  background: #F4E3D2;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--grad);
+  transition: width .3s;
+}
+.progress-label { font-size: 13px; color: var(--text-sub); margin-top: 6px; text-align: right; }
+
+.route-stops { display: flex; flex-direction: column; gap: 10px; }
+.route-day-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-top: 8px;
+}
+.route-stop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFDFB;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.route-stop.done { background: #F2FAF5; border-color: #CDEEDD; }
+.route-stop-emoji {
+  flex: 0 0 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: var(--primary-soft);
+  border-radius: 10px;
+}
+.route-stop-name { flex: 1; font-size: 14px; font-weight: 600; min-width: 0; }
+.route-stop-btn {
+  border: 1px solid var(--primary);
+  background: #fff;
+  color: var(--primary-dark);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s;
+}
+.route-stop-btn:hover { background: var(--primary-soft); }
+.route-stop.done .route-stop-btn { background: #E4F5EC; color: #2E9E6B; border-color: #A9DCC3; }
+
+/* 行程弹性调节面板 */
+.plan-actions { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.plan-actions .btn-route { flex: 1; min-width: 180px; margin: 0; }
+.plan-map { margin-bottom: 16px; }
+.plan-svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
+.plan-summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.plan-stat { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--text-sub); }
+.plan-stat strong { color: var(--primary-dark); font-size: 15px; }
+.plan-timeline { display: flex; flex-direction: column; gap: 14px; }
+.plan-day { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.plan-day-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--primary-dark); font-size: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); margin-bottom: 10px; }
+.plan-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #FFFDFB;
+  cursor: grab;
+  margin-bottom: 8px;
+  transition: box-shadow .15s, border-color .15s, transform .15s;
+}
+.plan-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); }
+.plan-card.dragging { opacity: 0.5; }
+.plan-card-emoji { flex: 0 0 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: var(--primary-soft); border-radius: 10px; }
+.plan-card-body { flex: 1; min-width: 0; }
+.plan-card-name { font-size: 14px; font-weight: 700; }
+.plan-card-meta { font-size: 12px; color: var(--text-sub); }
+.plan-card-drag { color: var(--primary-light); font-size: 20px; cursor: grab; }
+.plan-meal { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 54px; font-size: 13px; color: #6B5A4C; }
+.plan-meal-dot { font-size: 16px; }
+.plan-meal-label { flex: 0 0 40px; color: var(--text-sub); font-size: 12px; }
+.plan-meal-name { font-weight: 600; }
+
+/* 纸质导游单 */
+.guide-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.guide-print-btn { width: auto; padding: 12px 30px; }
+.guide-sheet {
+  background: #fff;
+  color: #1a1a1a;
+  padding: 24px 26px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.guide-title { font-size: 22px; font-weight: 800; text-align: center; }
+.guide-meta { text-align: center; color: #666; font-size: 12px; margin: 8px 0 16px; }
+.guide-table { width: 100%; border-collapse: collapse; }
+.guide-table th, .guide-table td { border: 1px solid #ccc; padding: 7px 8px; text-align: left; font-size: 13px; }
+.guide-table th { background: #FFF0E3; color: #7A4A12; font-weight: 700; }
+.guide-table .g-day { font-weight: 700; color: #E8650B; white-space: nowrap; }
+.guide-foot { margin-top: 14px; font-size: 12px; color: #666; }
+
+@media print {
+  .topbar, .no-print { display: none !important; }
+  body { background: #fff; }
+  main { max-width: none; margin: 0; padding: 0; }
+  .view { display: none !important; }
+  #view-guide { display: block !important; }
+  .guide-sheet { border: none; box-shadow: none; padding: 0; }
+}
+@page { size: A4; margin: 12mm; }

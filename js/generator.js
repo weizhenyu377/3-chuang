@@ -51,15 +51,30 @@ const Generator = (function () {
     return { mode: '公交 / 打车', cost: 30 };
   }
 
+  const THEME_TAGS = {
+    '亲子': ['亲子', '乐园', '水上乐园', '水世界', '温泉', '休闲', '自然', '公园', '竹海', '夏日'],
+    '美食': ['美食', '品鉴', '酒文化', '古镇', '古城', '小吃'],
+    '人文古迹': ['历史', '文化', '古镇', '古城', '古道', '博物馆', '抗战文化', '遗址', '酒文化']
+  };
+
+  function themeScore(a, theme) {
+    const tags = THEME_TAGS[theme] || [];
+    if (!tags.length) return 0;
+    return a.tags.filter(t => tags.includes(t)).length;
+  }
+
   function generate(req, data) {
     const days = Math.max(1, Math.min(7, req.days));
     const preference = Math.max(0, Math.min(100, req.preference));
     const budget = BUDGET[req.budget] || BUDGET['舒适'];
+    const theme = req.theme || '人文古迹';
 
-    // 1. 按偏好给景点打分并排序
-    const ranked = [...data.attractions].sort((a, b) =>
-      closeness(attractionBucket(b), preference) - closeness(attractionBucket(a), preference)
-    );
+    // 1. 按主题 + 偏好给景点打分并排序
+    const ranked = [...data.attractions].sort((a, b) => {
+      const ta = themeScore(a, theme), tb = themeScore(b, theme);
+      if (ta !== tb) return tb - ta;
+      return closeness(attractionBucket(b), preference) - closeness(attractionBucket(a), preference);
+    });
 
     // 2. 预算过滤门票
     const affordable = ranked.filter(a => a.ticketPrice <= budget.daily * budget.ticketRatio);
@@ -67,7 +82,13 @@ const Generator = (function () {
     // 3. 取每天 2 个景点；同区域相邻，让每天行程更合理
     const picked = affordable.slice(0, days * 2).sort((a, b) => a.district.localeCompare(b.district));
 
-    // 4. 逐天排程
+    const result = buildDays(picked, req, data);
+    return { req: { days, preference, budgetLevel: req.budget, theme }, days: result.days, totalBudget: result.totalBudget };
+  }
+
+  function buildDays(picked, req, data) {
+    const days = req.days;
+    const budget = BUDGET[req.budget] || BUDGET['舒适'];
     const dayPlans = [];
     let total = 0;
     for (let d = 0; d < days; d++) {
@@ -82,17 +103,19 @@ const Generator = (function () {
       const heritage = (data.heritage || []).filter(h =>
         h.relatedAttractionId === morning.id || h.relatedAttractionId === afternoon.id
       );
-
       const dayBudget =
         (morning.ticketPrice + afternoon.ticketPrice) +
         lunch.avgPrice + dinner.avgPrice +
         hotel.pricePerNight + transport.cost;
-
       dayPlans.push({ dayIndex: d + 1, morning, afternoon, lunch, dinner, hotel, transport, heritage, dayBudget });
       total += dayBudget;
     }
+    return { days: dayPlans, totalBudget: total };
+  }
 
-    return { req: { days, preference, budgetLevel: req.budget }, days: dayPlans, totalBudget: total };
+  function reorder(orderedAttractions, req, data) {
+    const result = buildDays(orderedAttractions, req, data);
+    return { req, days: result.days, totalBudget: result.totalBudget };
   }
 
   function getLiveStreams(attraction, preference, data, limit) {
@@ -105,5 +128,5 @@ const Generator = (function () {
       .map(x => x.s);
   }
 
-  return { generate, getLiveStreams, BUDGET };
+  return { generate, getLiveStreams, BUDGET, reorder };
 })();
